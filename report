@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 엔드포인트 제품 기술지원 성과 종합분석 및 전략 보고</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc; /* Slate 50 */
+            color: #0f172a; /* Slate 900 */
+        }
+
+        /* Chart Container Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin: 0 auto;
+        }
+        
+        /* Custom Scrollbar for Tables */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 12px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Table Styling */
+        .roi-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.8rem;
+        }
+        .roi-table th {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            border-top: 1px solid #e2e8f0;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .roi-table td {
+            padding: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+            text-align: center;
+        }
+        .roi-table tr:hover td {
+            background-color: #f8fafc;
+        }
+        .text-left-align { text-align: left !important; }
+        .text-right-align { text-align: right !important; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            min-width: 2.5rem;
+        }
+        
+        /* Bar Visualization in Table */
+        .bar-wrapper {
+            width: 100%;
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .bar-fill-visit { height: 100%; background-color: #ef4444; }
+        .bar-fill-remote { height: 100%; background-color: #3b82f6; }
+
+        @media (max-width: 640px) {
+            .chart-container { height: 300px; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white py-12 px-6 shadow-2xl border-b-4 border-blue-600">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h1 class="text-3xl md:text-4xl font-black leading-tight tracking-tight text-slate-100">
+                    2025년 엔드포인트 제품 기술지원 성과<br>
+                    <span class="text-blue-400">종합 분석 및 전략 보고</span>
+                </h1>
+                <p class="mt-4 text-slate-400 font-medium">
+                    To: 대표이사 | From: 솔루션보안파트 김태욱 부장 | Date: 2025.12.12
+                </p>
+            </div>
+            <div class="flex gap-4">
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 text-center">
+                    <div class="text-xs text-slate-400 uppercase font-bold">Total Clients</div>
+                    <div class="text-2xl font-black text-white">24</div>
+                </div>
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 text-center">
+                    <div class="text-xs text-slate-400 uppercase font-bold">Total Tickets</div>
+                    <div class="text-2xl font-black text-white">344</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- Chapter 1: Dashboard -->
+        <section>
+            <div class="flex items-center gap-3 mb-6 border-b-2 border-slate-200 pb-2">
+                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded">CH 1</span>
+                <h2 class="text-2xl font-bold text-slate-800">2025 사업 실적 요약</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- KPI 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-blue-600">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-slate-500 text-xs font-bold uppercase">총 매출액 (Est.)</span>
+                        <span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded font-bold">Yearly</span>
+                    </div>
+                    <div class="text-3xl font-black text-slate-800">1억 6,516만 <span class="text-sm font-normal text-slate-500">KRW</span></div>
+                    <p class="mt-2 text-sm text-slate-600">전년 대비 안정적 유지</p>
+                </div>
+                <!-- KPI 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-emerald-500">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-slate-500 text-xs font-bold uppercase">영업 이익 (Est.)</span>
+                        <span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-0.5 rounded font-bold">Profit</span>
+                    </div>
+                    <div class="text-3xl font-black text-emerald-600">1억 2,214만 <span class="text-sm font-normal text-slate-500">KRW</span></div>
+                    <p class="mt-2 text-sm text-slate-600">이익률 <strong class="text-emerald-700">74.0%</strong> 달성 (고효율)</p>
+                </div>
+                <!-- KPI 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-orange-500">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-slate-500 text-xs font-bold uppercase">기술지원 / 방문율</span>
+                        <span class="bg-orange-100 text-orange-700 text-xs px-2 py-0.5 rounded font-bold">Action</span>
+                    </div>
+                    <div class="text-3xl font-black text-orange-600">344 <span class="text-sm font-normal text-slate-500">건</span></div>
+                    <p class="mt-2 text-sm text-slate-600">방문 비중 <strong class="text-orange-600">42%</strong> (리소스 소모 큼)</p>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Product Mix -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-700 mb-6 border-b pb-2">제품별 고객 분포 (24개사)</h3>
+                    <div class="flex items-center">
+                        <div class="w-1/2">
+                            <div class="chart-container" style="height: 200px;">
+                                <canvas id="productChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="w-1/2 pl-6 space-y-4 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-slate-700 border-l-4 border-blue-500 pl-2">NAC</span>
+                                <div>
+                                    <span class="font-black text-blue-600 text-lg mr-1">14</span><span class="text-xs text-slate-500">개사 (58%)</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-slate-700 border-l-4 border-emerald-500 pl-2">SDP (Zero Trust)</span>
+                                <div>
+                                    <span class="font-black text-emerald-600 text-lg mr-1">6</span><span class="text-xs text-slate-500">개사 (25%)</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-slate-700 border-l-4 border-slate-500 pl-2">DMS/ECM</span>
+                                <div>
+                                    <span class="font-black text-slate-600 text-lg mr-1">4</span><span class="text-xs text-slate-500">개사 (17%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contract Mix -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-700 mb-6 border-b pb-2">계약 형태 분포 (24개사)</h3>
+                    <div class="flex items-center">
+                        <div class="w-1/2">
+                            <div class="chart-container" style="height: 200px;">
+                                <canvas id="contractChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="w-1/2 pl-6 space-y-4 text-sm">
+                            <div class="p-3 bg-blue-50 rounded-lg border border-blue-100">
+                                <span class="block text-xs text-blue-600 font-bold mb-1">MA (유지보수)</span>
+                                <div class="flex items-end gap-1">
+                                    <span class="block text-xl font-black text-slate-800">16</span>
+                                    <span class="text-xs text-slate-500 mb-1">개사 (66%)</span>
+                                </div>
+                                <span class="block text-xs text-slate-400 mt-1">안정적 수익 기반</span>
+                            </div>
+                            <div class="p-3 bg-orange-50 rounded-lg border border-orange-100">
+                                <span class="block text-xs text-orange-600 font-bold mb-1">용역/구축</span>
+                                <div class="flex items-end gap-1">
+                                    <span class="block text-xl font-black text-slate-800">8</span>
+                                    <span class="text-xs text-slate-500 mb-1">개사 (34%)</span>
+                                </div>
+                                <span class="block text-xs text-slate-400 mt-1">MA 전환 시 이익 증대 기대</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 2: Workforce -->
+        <section>
+            <div class="flex items-center gap-3 mb-6 border-b-2 border-slate-200 pb-2">
+                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded">CH 2</span>
+                <h2 class="text-2xl font-bold text-slate-800">인력 운영 효율성 분석</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Min Profile -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col md:flex-row">
+                    <div class="bg-blue-50 w-full md:w-1/3 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-blue-100">
+                        <div class="w-20 h-20 rounded-full bg-white border-4 border-blue-200 flex items-center justify-center text-3xl shadow-sm mb-3">🛠️</div>
+                        <h3 class="font-bold text-xl text-slate-800">민경석 대리</h3>
+                        <span class="text-xs font-bold text-blue-600 uppercase tracking-wide">Core Engineer</span>
+                    </div>
+                    <div class="p-6 w-full md:w-2/3">
+                        <div class="flex justify-between text-sm mb-1 font-bold text-slate-600">
+                            <span>Workload Share</span>
+                            <span class="text-orange-600">72% (Critical)</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-3 mb-4">
+                            <div class="bg-orange-500 h-3 rounded-full" style="width: 72%"></div>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li><strong>• 연봉:</strong> 3,400만원 (고효율)</li>
+                            <li><strong>• 역할:</strong> 1차 장애 대응, 정기점검, 신규 구축</li>
+                            <li class="bg-orange-50 p-2 rounded text-xs leading-relaxed text-orange-800">
+                                <strong>⚠️ ISSUE:</strong> 4월 이후 1인 체제 지속으로 인한 <strong>업무 과중 문제</strong> 심화. 
+                                프로젝트와 유지보수 동시 수행에 따른 피로도 증가로 업무 효율 저하가 우려됨.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Kim Profile -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col md:flex-row">
+                    <div class="bg-slate-50 w-full md:w-1/3 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-slate-200">
+                        <div class="w-20 h-20 rounded-full bg-white border-4 border-slate-200 flex items-center justify-center text-3xl shadow-sm mb-3">👔</div>
+                        <h3 class="font-bold text-xl text-slate-800">김태욱 부장</h3>
+                        <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Technical Lead</span>
+                    </div>
+                    <div class="p-6 w-full md:w-2/3">
+                        <div class="flex justify-between text-sm mb-1 font-bold text-slate-600">
+                            <span>Workload Share</span>
+                            <span class="text-blue-600">25% (Strategic)</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-3 mb-4">
+                            <div class="bg-blue-600 h-3 rounded-full" style="width: 25%"></div>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li><strong>• 연봉:</strong> 6,200만원 (고비용)</li>
+                            <li><strong>• 역할:</strong> VIP 관리, 고난이도 PM, 사업 수주</li>
+                            <li class="bg-slate-100 p-2 rounded text-xs leading-relaxed text-slate-700">
+                                <strong>⚠️ ISSUE:</strong> 단순 장애 처리를 위한 현장 지원에 부장급 인력이 투입됨에 따라, 신규 사업 발굴 및 VIP 케어 등 고부가가치 업무에 집중하지 못하는 기회비용 발생.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 3: ROI Visualization -->
+        <section>
+            <div class="flex items-center gap-3 mb-6 border-b-2 border-slate-200 pb-2">
+                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded">CH 3</span>
+                <h2 class="text-2xl font-bold text-slate-800">고객사별 ROI 포지셔닝 (대칭형 분석)</h2>
+            </div>
+            
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">매출 vs 투입공수 불균형 분석</h3>
+                        <p class="text-sm text-slate-500 mt-1">
+                            위쪽 막대(파랑)는 <strong>매출</strong>, 아래쪽 막대(빨강)는 <strong>투입 공수</strong>를 나타냅니다.<br>
+                            * 이상적인 구조: 위쪽 막대는 길고, 아래쪽 막대는 짧아야 함.
+                        </p>
+                    </div>
+                </div>
+                <div class="chart-container" style="height: 500px;">
+                    <canvas id="roiMirrorChart"></canvas>
+                </div>
+                
+                <!-- Expanded Analysis Content -->
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
+                        <h4 class="font-bold text-emerald-800 text-sm mb-2 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>고효율 모델 (Cash Cow)
+                        </h4>
+                        <p class="text-xs text-emerald-700 leading-relaxed">
+                            <strong>SK텔레콤, SG메디칼</strong>은 매출 대비 투입 공수가 현저히 적어 수익성이 극대화된 상태입니다. 특히 SG메디칼은 ECM 하도급 모델을 통해 내부 공수 Zero를 실현, 이상적인 관리 효율을 보여줍니다.
+                        </p>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                        <h4 class="font-bold text-red-800 text-sm mb-2 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-red-500"></span>저효율 위험군 (Drain)
+                        </h4>
+                        <p class="text-xs text-red-700 leading-relaxed">
+                            <strong>삼표산업, 퀄리타스반도체</strong>는 매출 막대 대비 공수 막대(Red)가 과도하게 길게 나타납니다. 잦은 방문과 장비 장애로 인한 영업이익 감소가 뚜렷하며, 즉각적인 계약 구조 개선이 필요합니다.
+                        </p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <h4 class="font-bold text-blue-800 text-sm mb-2 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span>전략적 투자군 (Strategic)
+                        </h4>
+                        <p class="text-xs text-blue-700 leading-relaxed">
+                            <strong>메가스터디, NEXUS</strong>는 현재 공수 투입이 많으나(C등급), 차기년도 MA 전환 시 안정적인 수익 창출이 기대됩니다. 현재는 신기술(SDP/Cloud) 레퍼런스 확보를 위한 투자 단계입니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 4: Full Data Table -->
+        <section>
+            <div class="flex items-center gap-3 mb-6 border-b-2 border-slate-200 pb-2">
+                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded">CH 4</span>
+                <h2 class="text-2xl font-bold text-slate-800">전체 고객사 손익 및 효율성 전수 조사 (24개사)</h2>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="roi-table">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th style="min-width: 50px;">No.</th>
+                                <th style="min-width: 120px;" class="text-left-align">고객사</th>
+                                <th style="min-width: 80px;">담당자</th>
+                                <th style="min-width: 60px;">등급</th>
+                                <th style="min-width: 80px;">구분</th>
+                                <th style="min-width: 100px;">매출액(원)</th>
+                                <th style="min-width: 100px;">영업이익(원)</th>
+                                <th style="min-width: 60px;">지원건수</th>
+                                <th style="min-width: 100px;">방문비중</th>
+                                <th style="min-width: 200px;" class="text-left-align">핵심 분석 및 이슈</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            <!-- Data Row 1 -->
+                            <tr class="bg-emerald-50/50">
+                                <td>1</td>
+                                <td class="text-left-align font-bold">SG메디칼</td>
+                                <td>김태욱</td>
+                                <td><span class="badge bg-emerald-100 text-emerald-700">S+</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono font-bold text-emerald-700">17,430,000</td>
+                                <td class="text-right-align font-mono">9,155,500</td>
+                                <td>0</td>
+                                <td>-</td>
+                                <td class="text-left-align text-xs">ECM 하도급 운영(내부공수 0). 마진율 낮아도 관리 용이한 <strong>이상적 모델</strong>.</td>
+                            </tr>
+                            <tr class="bg-emerald-50/50">
+                                <td>2</td>
+                                <td class="text-left-align font-bold">SK텔레콤</td>
+                                <td>김태욱</td>
+                                <td><span class="badge bg-emerald-100 text-emerald-700">S</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono font-bold text-emerald-700">21,600,000</td>
+                                <td class="text-right-align font-mono">21,600,000</td>
+                                <td>32</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 34%"></div></div><span class="text-xs">34%</span></td>
+                                <td class="text-left-align text-xs">매출 1위, 고단가 프로젝트 수행</td>
+                            </tr>
+                            <tr class="bg-emerald-50/50">
+                                <td>3</td>
+                                <td class="text-left-align font-bold">가온칩스</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-emerald-100 text-emerald-700">S</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono font-bold text-emerald-700">14,960,000</td>
+                                <td class="text-right-align font-mono">11,504,000</td>
+                                <td>23</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 60%"></div></div><span class="text-xs">60%</span></td>
+                                <td class="text-left-align text-xs">안정적 전담 관리 (민경석)</td>
+                            </tr>
+                            <tr class="bg-emerald-50/50">
+                                <td>4</td>
+                                <td class="text-left-align font-bold">KIS정보통신</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-emerald-100 text-emerald-700">S</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono font-bold text-emerald-700">300,000</td>
+                                <td class="text-right-align font-mono">300,000</td>
+                                <td>3</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 66%"></div></div><span class="text-xs">66%</span></td>
+                                <td class="text-left-align text-xs">MA 개시 1개월 차 (월 30만)</td>
+                            </tr>
+                            <!-- A Grades -->
+                            <tr>
+                                <td>5</td>
+                                <td class="text-left-align font-bold">신한은행</td>
+                                <td>김태욱</td>
+                                <td><span class="badge bg-blue-100 text-blue-700">A</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">13,747,200</td>
+                                <td class="text-right-align font-mono">13,747,200</td>
+                                <td>16</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 100%"></div></div><span class="text-xs text-red-500 font-bold">100%</span></td>
+                                <td class="text-left-align text-xs">VIP 전담(김태욱), 고단가로 상쇄</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td class="text-left-align font-bold">대승</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-blue-100 text-blue-700">A</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">11,638,000</td>
+                                <td class="text-right-align font-mono">5,269,800</td>
+                                <td>32</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 0%"></div></div><span class="text-xs text-blue-500 font-bold">0%</span></td>
+                                <td class="text-left-align text-xs">100% 원격 처리로 마진율 극대화</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td class="text-left-align font-bold">KT SAT</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-blue-100 text-blue-700">A</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">2,736,000</td>
+                                <td class="text-right-align font-mono">2,736,000</td>
+                                <td>19</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 5%"></div></div><span class="text-xs">5%</span></td>
+                                <td class="text-left-align text-xs">민경석 이관 후 원격 효율화</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td class="text-left-align font-bold">SK스퀘어</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-blue-100 text-blue-700">A</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">2,421,000</td>
+                                <td class="text-right-align font-mono">2,421,000</td>
+                                <td>5</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 50%"></div></div><span class="text-xs">Mixed</span></td>
+                                <td class="text-left-align text-xs">반기 점검 중심</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td class="text-left-align font-bold">두들린</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-blue-100 text-blue-700">A</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">3,500,000</td>
+                                <td class="text-right-align font-mono">1,775,000</td>
+                                <td>4</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 50%"></div></div><span class="text-xs">Mixed</span></td>
+                                <td class="text-left-align text-xs">안정적 유지보수</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td class="text-left-align font-bold">헥슬란트</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-blue-100 text-blue-700">A</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">1,920,000</td>
+                                <td class="text-right-align font-mono">770,000</td>
+                                <td>3</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 0%"></div></div><span class="text-xs">0%</span></td>
+                                <td class="text-left-align text-xs">가이드 위주 (공수 최소)</td>
+                            </tr>
+                            <!-- B Grades -->
+                            <tr>
+                                <td>11</td>
+                                <td class="text-left-align font-bold">NEXUS</td>
+                                <td>민경석, 김태욱</td>
+                                <td><span class="badge bg-yellow-100 text-yellow-700">B</span></td>
+                                <td>용역</td>
+                                <td class="text-right-align font-mono">17,700,000</td>
+                                <td class="text-right-align font-mono">8,940,000</td>
+                                <td>20</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 50%"></div></div><span class="text-xs">Mixed</span></td>
+                                <td class="text-left-align text-xs">MA 전환 시 고수익 예상</td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td class="text-left-align font-bold">SKB미디어</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-yellow-100 text-yellow-700">B</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">3,240,000</td>
+                                <td class="text-right-align font-mono">3,240,000</td>
+                                <td>12</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 100%"></div></div><span class="text-xs text-red-500 font-bold">100%</span></td>
+                                <td class="text-left-align text-xs">월 1회 정기방문 고정 소모</td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td class="text-left-align font-bold">MUFG은행</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-yellow-100 text-yellow-700">B</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">3,510,000</td>
+                                <td class="text-right-align font-mono">3,510,000</td>
+                                <td>6</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 100%"></div></div><span class="text-xs text-red-500 font-bold">100%</span></td>
+                                <td class="text-left-align text-xs">보안상 필수 방문</td>
+                            </tr>
+                            <tr>
+                                <td>14</td>
+                                <td class="text-left-align font-bold">메타넷사스</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-yellow-100 text-yellow-700">B</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">2,880,000</td>
+                                <td class="text-right-align font-mono">1,800,000</td>
+                                <td>7</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 50%"></div></div><span class="text-xs">Mixed</span></td>
+                                <td class="text-left-align text-xs">분기 점검 위주</td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td class="text-left-align font-bold">SK바이오팜</td>
+                                <td>민경석, 김태욱</td>
+                                <td><span class="badge bg-yellow-100 text-yellow-700">B</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">432,000</td>
+                                <td class="text-right-align font-mono">432,000</td>
+                                <td>3</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 0%"></div></div><span class="text-xs">0%</span></td>
+                                <td class="text-left-align text-xs">Case 단위 계약 (효율적)</td>
+                            </tr>
+                            <!-- C Grades -->
+                            <tr class="bg-orange-50/50">
+                                <td>16</td>
+                                <td class="text-left-align font-bold">메가스터디</td>
+                                <td>민경석, 김태욱</td>
+                                <td><span class="badge bg-orange-100 text-orange-700">C</span></td>
+                                <td>용역</td>
+                                <td class="text-right-align font-mono">7,000,000</td>
+                                <td class="text-right-align font-mono">7,000,000</td>
+                                <td class="font-bold text-red-500">29</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 14%"></div></div><span class="text-xs">14%</span></td>
+                                <td class="text-left-align text-xs">SDP 기술 투자 및 레퍼런스 확보</td>
+                            </tr>
+                            <tr class="bg-orange-50/50">
+                                <td>17</td>
+                                <td class="text-left-align font-bold">컴투스플랫폼</td>
+                                <td>김태욱, 민경석</td>
+                                <td><span class="badge bg-orange-100 text-orange-700">C</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">7,344,000</td>
+                                <td class="text-right-align font-mono">7,344,000</td>
+                                <td>21</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 76%"></div></div><span class="text-xs text-orange-600 font-bold">76%</span></td>
+                                <td class="text-left-align text-xs">정전 등 인프라 이슈 잦음</td>
+                            </tr>
+                            <tr class="bg-orange-50/50">
+                                <td>18</td>
+                                <td class="text-left-align font-bold">선익시스템</td>
+                                <td>민경석, 김태욱</td>
+                                <td><span class="badge bg-orange-100 text-orange-700">C</span></td>
+                                <td>용역</td>
+                                <td class="text-right-align font-mono">6,000,000</td>
+                                <td class="text-right-align font-mono">6,000,000</td>
+                                <td class="font-bold text-red-500">27</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 50%"></div></div><span class="text-xs">Mixed</span></td>
+                                <td class="text-left-align text-xs">MA 전환 시 안정적 수익 기대</td>
+                            </tr>
+                            <tr class="bg-orange-50/50">
+                                <td>19</td>
+                                <td class="text-left-align font-bold">GLN</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-orange-100 text-orange-700">C</span></td>
+                                <td>MA</td>
+                                <td class="text-right-align font-mono">3,412,500</td>
+                                <td class="text-right-align font-mono">2,047,500</td>
+                                <td>9</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 100%"></div></div><span class="text-xs text-red-500 font-bold">100%</span></td>
+                                <td class="text-left-align text-xs">AWS 이슈/패치 반복 방문</td>
+                            </tr>
+                            <!-- D Grades -->
+                            <tr class="bg-red-50/50">
+                                <td>20</td>
+                                <td class="text-left-align font-bold text-red-700">삼표산업</td>
+                                <td>김태욱</td>
+                                <td><span class="badge bg-red-600 text-white">D</span></td>
+                                <td>용역</td>
+                                <td class="text-right-align font-mono font-bold text-red-800">12,000,000</td>
+                                <td class="text-right-align font-mono">12,000,000</td>
+                                <td class="font-bold text-red-600">26</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 65%"></div></div><span class="text-xs font-bold text-red-600">65%</span></td>
+                                <td class="text-left-align text-xs font-bold text-red-700">H/W 설계 오류, 센서 교체 필요</td>
+                            </tr>
+                            <tr class="bg-red-50/50">
+                                <td>21</td>
+                                <td class="text-left-align font-bold text-red-700">퀄리타스반도체</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-red-600 text-white">D</span></td>
+                                <td>용역</td>
+                                <td class="text-right-align font-mono text-slate-400">0</td>
+                                <td class="text-right-align font-mono text-slate-400">0</td>
+                                <td class="font-bold text-red-600">19</td>
+                                <td><div class="bar-wrapper"><div class="bar-fill-visit" style="width: 50%"></div></div><span class="text-xs">Mixed</span></td>
+                                <td class="text-left-align text-xs text-red-700">무상보수, 센서 장애 지속</td>
+                            </tr>
+                            <!-- U / Others -->
+                            <tr class="bg-slate-50">
+                                <td>22</td>
+                                <td class="text-left-align font-bold text-slate-500">한국감정평가</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-slate-200 text-slate-600">U</span></td>
+                                <td>용역</td>
+                                <td class="text-right-align font-mono text-slate-500">6,000,000</td>
+                                <td class="text-right-align font-mono text-slate-500">6,000,000</td>
+                                <td class="text-blue-600 font-bold">13</td>
+                                <td>-</td>
+                                <td class="text-left-align text-xs text-slate-400">구축 수행중</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td>23</td>
+                                <td class="text-left-align font-bold text-slate-500">에큐온저축은행</td>
+                                <td>민경석</td>
+                                <td><span class="badge bg-slate-200 text-slate-600">U</span></td>
+                                <td>용역</td>
+                                <td class="text-right-align font-mono text-slate-500">6,000,000</td>
+                                <td class="text-right-align font-mono text-slate-500">6,000,000</td>
+                                <td class="text-blue-600 font-bold">12</td>
+                                <td>-</td>
+                                <td class="text-left-align text-xs text-slate-400">구축 수행중</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td>24</td>
+                                <td class="text-left-align font-bold text-slate-500">W쇼핑</td>
+                                <td>-</td>
+                                <td><span class="badge bg-slate-200 text-slate-600">-</span></td>
+                                <td>용역</td>
+                                <td class="text-right-align font-mono text-slate-500">0</td>
+                                <td class="text-right-align font-mono text-slate-500">0</td>
+                                <td>0</td>
+                                <td>-</td>
+                                <td class="text-left-align text-xs text-slate-400">수행 대기중</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 6: Deep Dive Analysis -->
+        <section>
+            <div class="flex items-center gap-3 mb-6 border-b-2 border-slate-200 pb-2">
+                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded">CH 6</span>
+                <h2 class="text-2xl font-bold text-slate-800">다각적 기술 및 계약 심층 분석</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 1. Client Issues -->
+                <div class="md:col-span-2">
+                    <h3 class="font-bold text-slate-700 mb-4 flex items-center gap-2">
+                        <span class="bg-slate-800 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs">1</span> 
+                        핵심 고객사 이슈 (Critical Cases)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Sampyo -->
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 border-l-4 border-red-500">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-bold text-lg text-slate-800">삼표산업</span>
+                                <span class="text-xs font-bold bg-red-100 text-red-600 px-2 py-1 rounded">설계 오류</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-2"><strong>• 문제:</strong> 최초 설계 시 성능이 부족한 <strong>'센서(Sensor)'</strong> 장비 도입으로 장애 지속.</p>
+                            <div class="bg-slate-50 p-2 rounded text-xs text-slate-500">
+                                <strong>💡 조치 계획:</strong> H/W 스펙 재산정 및 센서 교체 계획 수립 중.
+                            </div>
+                        </div>
+                        <!-- Megastudy -->
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 border-l-4 border-orange-500">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-bold text-lg text-slate-800">메가스터디</span>
+                                <span class="text-xs font-bold bg-orange-100 text-orange-600 px-2 py-1 rounded">R&D 난제</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-2"><strong>• 문제:</strong> 가상화 환경에서 대규모 트래픽 처리 시 CPU 점유율 폭주 및 SDP 접속 장애.</p>
+                            <div class="bg-slate-50 p-2 rounded text-xs text-slate-500">
+                                <strong>💡 투입 노력:</strong> 물리 서버 전환 및 DB 분리 등 아키텍처 전면 재설계.
+                            </div>
+                        </div>
+                        <!-- GLN -->
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 border-l-4 border-orange-500">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-bold text-lg text-slate-800">GLN 인터네셔널</span>
+                                <span class="text-xs font-bold bg-orange-100 text-orange-600 px-2 py-1 rounded">Cloud 이슈</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-2"><strong>• 문제:</strong> AWS 클라우드 환경 특수성 및 보안 패치 미적용으로 인한 반복 방문 발생.</p>
+                            <div class="bg-slate-50 p-2 rounded text-xs text-slate-500">
+                                <strong>💡 조치 계획:</strong> 클라우드 전용 유지보수 요율 적용 및 원격 지원 체계 강화.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Product & Vendor Issues -->
+                <div>
+                    <h3 class="font-bold text-slate-700 mb-4 flex items-center gap-2">
+                        <span class="bg-slate-800 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs">2</span> 
+                        제품 및 제조사별 분석
+                    </h3>
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-100 text-slate-600 font-bold border-b">
+                                <tr>
+                                    <th class="p-3">분류</th>
+                                    <th class="p-3">분석 및 대표 사례</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                <tr>
+                                    <td class="p-3 font-bold bg-slate-50 align-top">NAC (Genian)</td>
+                                    <td class="p-3">
+                                        <div class="font-bold text-slate-800 mb-1">안정적 운영 및 고도화</div>
+                                        <p class="text-xs text-slate-500"><strong>[대승, NEXUS]</strong> 사례와 같이 안정적인 운영이 가능하며, 원격 지원만으로도 높은 효율을 낼 수 있음.</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold bg-slate-50 align-top">SDP (MLSoft)</td>
+                                    <td class="p-3">
+                                        <div class="font-bold text-slate-800 mb-1 text-orange-600">제품 완성도 부족</div>
+                                        <p class="text-xs text-slate-500"><strong>[메가스터디]</strong> 사례에서 보듯, 기능 버그 및 환경 민감성 이슈가 다수 발생하여 과도한 기술 인력이 투입됨.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. Contract Type Analysis (New) -->
+                <div>
+                    <h3 class="font-bold text-slate-700 mb-4 flex items-center gap-2">
+                        <span class="bg-slate-800 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs">3</span> 
+                        계약 형태별(MA vs 용역) 수익성 분석
+                    </h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                            <h4 class="font-bold text-blue-800 mb-2">MA (유지보수)</h4>
+                            <p class="text-xs text-blue-700 leading-relaxed">
+                                안정적인 Cash Flow를 창출하는 기반입니다. SG메디칼, SK텔레콤 등 고수익 고객사가 다수 포진해 있으며, 예측 가능한 업무(정기점검) 위주로 효율 관리가 용이합니다.
+                            </p>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-xl border border-orange-200">
+                            <h4 class="font-bold text-orange-800 mb-2">용역 (구축 및 일회성)</h4>
+                            <p class="text-xs text-orange-700 leading-relaxed">
+                                마진율은 높으나, 일반 기술지원 대비 <strong>업무 난이도와 가중치가 훨씬 높습니다.</strong> 고급 인력 투입이 필수적이나, 성공적인 수행 후 차기년도 MA 전환 시 기업의 순이익을 대폭 증대시키는 전략적 교두보 역할을 합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 7: Strategy -->
+        <section class="bg-slate-900 rounded-3xl p-10 text-white shadow-2xl">
+            <div class="flex items-center gap-3 mb-8 border-b border-slate-700 pb-4">
+                <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">CH 7</span>
+                <h2 class="text-3xl font-bold">2026년 전략</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                    <h3 class="text-xl font-bold text-blue-400 mb-4">1. 인력 구조 재편</h3>
+                    <ul class="space-y-4 text-sm text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 font-bold text-lg">●</span>
+                            <div>
+                                <strong class="text-white block">중급 엔지니어 충원</strong>
+                                민경석 대리의 단순 업무(점검/장애) 이관 필수.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 font-bold text-lg">●</span>
+                            <div>
+                                <strong class="text-white block">R&R 재정의</strong>
+                                민경석(PM/Tech Lead), 김태욱(Biz/VIP).
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                    <h3 class="text-xl font-bold text-orange-400 mb-4">2. 악성 계약 구조변경</h3>
+                    <ul class="space-y-4 text-sm text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-orange-500 font-bold text-lg">●</span>
+                            <div>
+                                <strong class="text-white block">삼표산업 (D등급)</strong>
+                                센서 장비 교체(H/W Refresh) 제안 및 방문 횟수 제한.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-orange-500 font-bold text-lg">●</span>
+                            <div>
+                                <strong class="text-white block">퀄리타스반도체</strong>
+                                MA 전환 지연에 따른 무상 지원 종료 및 유상 전환 협의.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                    <h3 class="text-xl font-bold text-emerald-400 mb-4">3. 기술 자산화</h3>
+                    <ul class="space-y-4 text-sm text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-emerald-500 font-bold text-lg">●</span>
+                            <div>
+                                <strong class="text-white block">SDP 트러블슈팅 백서</strong>
+                                MLSoft 제품군 버그 대응 사례 매뉴얼화.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-emerald-500 font-bold text-lg">●</span>
+                            <div>
+                                <strong class="text-white block">MA 전환 가속화</strong>
+                                용역 완료 고객(NEXUS 등)의 안정적 MA 전환 유도.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-10 pt-8 border-t border-slate-700 text-center">
+                <p class="text-slate-300 text-base font-medium leading-relaxed max-w-4xl mx-auto">
+                    2025년은 <span class="text-white font-bold">기존 인력 이탈(김경식 주임)에 따른 급격한 업무량 증가</span> 속에서도 <span class="text-emerald-400 font-bold">ZTNA(SDP) 제품군 고객사 확대를 통해 최신 트렌드에 부합하는 기술력을 확보</span>하며 내실을 다진 한 해였습니다.<br>
+                    2026년에는 <span class="text-blue-400 font-bold">인력 구조의 정상화</span>와 <span class="text-orange-400 font-bold">저효율 계약의 과감한 개선</span>을 통해,<br>
+                    기술 경쟁력과 수익성이 동반 성장하는 질적 도약의 원년으로 삼겠습니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-slate-400 text-sm py-12">
+            <p>© 2025 Internal Strategy Report. (Confidential)</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- CHART 1: Product Mix ---
+        new Chart(document.getElementById('productChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['NAC', 'SDP', 'DMS/ECM'],
+                datasets: [{
+                    data: [14, 6, 4],
+                    backgroundColor: ['#3b82f6', '#10b981', '#64748b'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'right' } }
+            }
+        });
+
+        // --- CHART 2: Contract Mix ---
+        new Chart(document.getElementById('contractChart'), {
+            type: 'pie',
+            data: {
+                labels: ['MA (유지보수)', '용역/구축'],
+                datasets: [{
+                    data: [16, 8],
+                    backgroundColor: ['#1e40af', '#f97316'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'right' } }
+            }
+        });
+
+        // --- CHART 3: ROI Mirror Chart (Dual Axis for Revenue vs Effort) ---
+        // Sorted by Efficiency (High Rev/Low Ticket -> Low Rev/High Ticket)
+        const mirrorClients = [
+            'SK텔레콤', 'SG메디칼', '가온칩스', '신한은행', '대승', 
+            'KIS', 'NEXUS', 'KT SAT', '메타넷',
+            'GLN', '메가스터디', '컴투스', '삼표산업'
+        ];
+        // Revenue (Positive)
+        const mirrorRevenue = [
+            2160, 1743, 1496, 1374, 1163, 
+            30, 1770, 273, 288,
+            341, 700, 734, 1200
+        ];
+        // Tickets (Negative for visualization, handled via stack or separate datasets)
+        const ticketCounts = [
+            32, 0, 23, 16, 32,
+            3, 20, 19, 7,
+            9, 29, 21, 26
+        ];
+
+        new Chart(document.getElementById('roiMirrorChart'), {
+            type: 'bar',
+            data: {
+                labels: mirrorClients,
+                datasets: [
+                    {
+                        label: '매출액 (단위: 만원)',
+                        data: mirrorRevenue,
+                        backgroundColor: '#3b82f6',
+                        yAxisID: 'y',
+                        order: 1
+                    },
+                    {
+                        label: '투입공수 (건)',
+                        data: ticketCounts.map(t => -t), // Negative for mirror effect
+                        backgroundColor: '#ef4444',
+                        yAxisID: 'y1',
+                        order: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                let value = Math.abs(context.raw);
+                                return label + ': ' + value;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { stacked: true },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: '매출액 (만원)' },
+                        min: 0
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: '투입 공수 (건)' },
+                        reverse: true, // This makes the negative bars grow downwards visually if using positive values with reverse, but we used negative values. 
+                        // To make 0 align in middle:
+                        grid: { drawOnChartArea: false },
+                        ticks: {
+                            callback: function(val) { return Math.abs(val); }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
